@@ -108,12 +108,77 @@ export function isSupabaseConfigured(): boolean {
   return Boolean(process.env.SUPABASE_URL?.trim() && process.env.SUPABASE_SERVICE_ROLE_KEY?.trim());
 }
 
+export function classifySupabaseError(err: unknown): { code: string; message: string; detail: string } {
+  const raw = err instanceof Error ? err.message : String(err || 'Unknown Supabase error');
+  const lower = raw.toLowerCase();
+
+  if (lower.includes('supabase.com/dashboard') || lower.includes('invalid supabase_url')) {
+    return {
+      code: 'INVALID_SUPABASE_URL',
+      message:
+        'SUPABASE_URL di Vercel keliru (harus Project URL seperti https://xxxx.supabase.co dari Settings -> Data API, bukan link dashboard).',
+      detail: raw,
+    };
+  }
+  if (lower.includes('invalid api key') || lower.includes('jwt') || lower.includes('401')) {
+    return {
+      code: 'INVALID_SUPABASE_KEY',
+      message:
+        'SUPABASE_SERVICE_ROLE_KEY di Vercel tidak valid (pastikan menggunakan Secret key sb_secret_..., bukan Publishable key).',
+      detail: raw,
+    };
+  }
+  if (
+    lower.includes('could not find the table') ||
+    lower.includes('does not exist') ||
+    lower.includes('42p01') ||
+    lower.includes('pgrst205')
+  ) {
+    return {
+      code: 'TABLES_NOT_FOUND',
+      message:
+        'Tabel EVORA belum dibuat atau belum terbaca di Supabase. Jalankan ulang file supabase/schema.sql di Supabase SQL Editor.',
+      detail: raw,
+    };
+  }
+  if (lower.includes('permission denied') || lower.includes('42501') || lower.includes('row-level security')) {
+    return {
+      code: 'PERMISSION_DENIED',
+      message:
+        'Izin akses tabel Supabase untuk service_role belum aktif. Jalankan ulang supabase/schema.sql terbaru di Supabase SQL Editor.',
+      detail: raw,
+    };
+  }
+  if (lower.includes('fetch failed') || lower.includes('enotfound') || lower.includes('econnrefused')) {
+    return {
+      code: 'NETWORK_OR_URL_ERROR',
+      message:
+        'Server Vercel gagal menghubungi alamat SUPABASE_URL. Periksa kembali penulisan SUPABASE_URL di Vercel (harus https://xxxx.supabase.co).',
+      detail: raw,
+    };
+  }
+  return {
+    code: 'SUPABASE_ERROR',
+    message: `Koneksi database Supabase bermasalah: ${raw}`,
+    detail: raw,
+  };
+}
+
 function getSupabase(): SupabaseClient {
   if (cachedSupabase) return cachedSupabase;
   const url = process.env.SUPABASE_URL?.trim();
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
   if (!url || !key) {
     throw new Error('SUPABASE_URL dan SUPABASE_SERVICE_ROLE_KEY belum dikonfigurasi.');
+  }
+  let parsed: URL;
+  try {
+    parsed = new URL(url);
+  } catch {
+    throw new Error('INVALID SUPABASE_URL: format URL tidak valid.');
+  }
+  if (parsed.hostname === 'supabase.com' || parsed.pathname.includes('/dashboard')) {
+    throw new Error('INVALID SUPABASE_URL: memakai link supabase.com/dashboard, seharusnya https://<project-ref>.supabase.co.');
   }
   cachedSupabase = createClient(url, key, {
     auth: {

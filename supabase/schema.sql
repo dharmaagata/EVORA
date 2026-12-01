@@ -78,3 +78,12 @@ CREATE INDEX IF NOT EXISTS idx_evora_rooms_member_ids
 ALTER TABLE public.evora_accounts ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.evora_sessions ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.evora_rooms ENABLE ROW LEVEL SECURITY;
+
+-- Pastikan hanya service_role (backend server EVORA) yang punya izin akses tabel,
+-- terutama jika opsi "Grant API access to new tables automatically" tidak dicentang saat buat project.
+REVOKE ALL ON TABLE public.evora_accounts, public.evora_sessions, public.evora_rooms FROM anon, authenticated;
+GRANT USAGE ON SCHEMA public TO service_role;
+GRANT ALL ON TABLE public.evora_accounts, public.evora_sessions, public.evora_rooms TO service_role;
+
+-- Segarkan cache Data API Supabase agar tabel langsung terbaca
+NOTIFY pgrst, 'reload schema';

@@ -42,10 +42,12 @@ import {
 } from '../src/utils/permissions.ts';
 import { doTimeRangesOverlap, timeToMinutes } from '../src/utils/dateUtils.ts';
 import {
+  classifySupabaseError,
   createAccount,
   createSession,
   deepClone,
   deleteSession,
+  ensureSeeded,
   findAccountByEmail,
   findAccountById,
   findRoomByInviteToken,
@@ -353,12 +355,28 @@ export function createApiApp(): express.Express {
   const app = express();
   app.use(express.json({ limit: '1mb' }));
 
-  app.get('/api/health', (_req, res) => {
-    res.json({
-      ok: true,
-      storage: isSupabaseConfigured() ? 'supabase' : 'local',
-    });
-  });
+  app.get(
+    '/api/health',
+    asyncRoute(async (_req, res) => {
+      if (!isSupabaseConfigured()) {
+        res.json({ ok: true, storage: 'local', dbReady: true });
+        return;
+      }
+      try {
+        await ensureSeeded();
+        res.json({ ok: true, storage: 'supabase', dbReady: true });
+      } catch (err) {
+        const diagnosed = classifySupabaseError(err);
+        res.status(500).json({
+          ok: false,
+          storage: 'supabase',
+          dbReady: false,
+          code: diagnosed.code,
+          error: diagnosed.message,
+        });
+      }
+    })
+  );
 
   // =========================================================================
   // PUBLIC DEMO ACCOUNTS & INVITE PREVIEW
@@ -2509,11 +2527,12 @@ export function createApiApp(): express.Express {
   // API JSON Error Handler
   app.use('/api', (err: unknown, _req: Request, res: Response, _next: NextFunction) => {
     console.error('EVORA API error:', err);
-    const message =
-      err instanceof Error && err.message.includes('Supabase')
-        ? 'Koneksi database Supabase belum siap atau tabel belum dibuat.'
-        : 'Terjadi kesalahan pada server EVORA.';
-    res.status(500).json({ error: message });
+    if (isSupabaseConfigured()) {
+      const diagnosed = classifySupabaseError(err);
+      res.status(500).json({ error: diagnosed.message, code: diagnosed.code });
+      return;
+    }
+    res.status(500).json({ error: 'Terjadi kesalahan pada server EVORA.' });
   });
 
   return app;
