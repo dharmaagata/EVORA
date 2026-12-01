@@ -976,7 +976,13 @@ export const AuthView: React.FC<AuthViewProps> = ({
                     Tempel Room Link atau Token Undangan
                   </label>
                   <p className="text-[12px] text-[#6B7280]">
-                    Contoh token demo: <code className="font-mono text-[#6D5DFB]">evr-ccf-9a4f8c2e1b7d</code>
+                    {featuredDemos.length > 0 ? (
+                      <>
+                        Contoh token demo: <code className="font-mono text-[#6D5DFB]">evr-ccf-9a4f8c2e1b7d</code>
+                      </>
+                    ) : (
+                      'Tempel tautan undangan atau token (contoh: evr-xxxxxxxxxxxx) yang dibagikan Event Leader.'
+                    )}
                   </p>
                 </div>
                 <div className="flex flex-col sm:flex-row gap-2">
@@ -988,7 +994,11 @@ export const AuthView: React.FC<AuthViewProps> = ({
                       setManualInviteToken(e.target.value);
                       if (manualTokenError) setManualTokenError(null);
                     }}
-                    placeholder="https://.../invite=... atau evr-ccf-9a4f8c2e1b7d"
+                    placeholder={
+                      featuredDemos.length > 0
+                        ? 'https://.../invite=... atau evr-ccf-9a4f8c2e1b7d'
+                        : 'https://.../invite=... atau evr-xxxxxxxxxxxx'
+                    }
                     className="flex-1 px-3.5 py-2.5 text-[13px] evora-input"
                   />
                   <div className="flex gap-2">
@@ -1011,53 +1021,54 @@ export const AuthView: React.FC<AuthViewProps> = ({
               </form>
             )}
 
-            {/* Discreet Demo Explorer Toggle */}
-            <div className="pt-4 border-t border-[#E5E7EB]">
-              <button
-                type="button"
-                onClick={() => setShowDemoPicker((prev) => !prev)}
-                className="w-full flex items-center justify-between text-[13px] font-semibold text-[#374151] hover:text-[#5B4AE8] evora-transition cursor-pointer py-1"
-              >
-                <span className="flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4 text-[#21C7A8]" />
-                  Masuk Cepat Demo Peran (Campus Cultural Fest 2026)
-                </span>
-                {showDemoPicker ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-              </button>
+            {featuredDemos.length > 0 && (
+              <div className="pt-4 border-t border-[#E5E7EB]">
+                <button
+                  type="button"
+                  onClick={() => setShowDemoPicker((prev) => !prev)}
+                  className="w-full flex items-center justify-between text-[13px] font-semibold text-[#374151] hover:text-[#5B4AE8] evora-transition cursor-pointer py-1"
+                >
+                  <span className="flex items-center gap-2">
+                    <ShieldCheck className="w-4 h-4 text-[#21C7A8]" />
+                    Masuk Cepat Demo Peran (Campus Cultural Fest 2026)
+                  </span>
+                  {showDemoPicker ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+                </button>
 
-              {showDemoPicker && (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3">
-                  {featuredDemos.map((acc) => (
-                    <button
-                      key={acc.id}
-                      type="button"
-                      disabled={isSubmitting}
-                      onClick={() => {
-                        setWizardIntent('signin');
-                        handleDemoSignIn(acc.id);
-                      }}
-                      className="flex items-center justify-between p-3 rounded-[12px] border border-slate-200/80 bg-[#F7F8FC]/70 hover:bg-[#6D5DFB]/[0.05] hover:border-[#6D5DFB]/40 evora-transition text-left cursor-pointer"
-                    >
-                      <div className="flex items-center gap-2.5 min-w-0">
-                        <UserAvatar name={acc.name} size="sm" />
-                        <div className="min-w-0">
-                          <p className="text-[13px] font-semibold text-[#111827] truncate">{acc.name}</p>
-                          <p className="text-[11px] text-[#6B7280] truncate">{acc.roleLabel}</p>
+                {showDemoPicker && (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3">
+                    {featuredDemos.map((acc) => (
+                      <button
+                        key={acc.id}
+                        type="button"
+                        disabled={isSubmitting}
+                        onClick={() => {
+                          setWizardIntent('signin');
+                          handleDemoSignIn(acc.id);
+                        }}
+                        className="flex items-center justify-between p-3 rounded-[12px] border border-slate-200/80 bg-[#F7F8FC]/70 hover:bg-[#6D5DFB]/[0.05] hover:border-[#6D5DFB]/40 evora-transition text-left cursor-pointer"
+                      >
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <UserAvatar name={acc.name} size="sm" />
+                          <div className="min-w-0">
+                            <p className="text-[13px] font-semibold text-[#111827] truncate">{acc.name}</p>
+                            <p className="text-[11px] text-[#6B7280] truncate">{acc.roleLabel}</p>
+                          </div>
                         </div>
-                      </div>
-                      <ArrowRight className="w-4 h-4 text-[#6B7280] shrink-0" />
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
+                        <ArrowRight className="w-4 h-4 text-[#6B7280] shrink-0" />
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
           </Card>
         )}
 
         {/* STEP 2: DAFTAR / MASUK */}
         {activeStep === 2 && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <Card className="lg:col-span-7 space-y-4">
+          <div className={featuredDemos.length > 0 ? 'grid grid-cols-1 lg:grid-cols-12 gap-6 items-start' : 'max-w-lg mx-auto w-full'}>
+            <Card className={featuredDemos.length > 0 ? 'lg:col-span-7 space-y-4' : 'space-y-4'}>
               <div className="flex items-start justify-between border-b border-slate-100 pb-3.5 gap-3">
                 <div>
                   <h1 className="text-[20px] font-semibold text-[#111827]">
@@ -1218,35 +1229,36 @@ export const AuthView: React.FC<AuthViewProps> = ({
               </form>
             </Card>
 
-            {/* Fast Demo Picker */}
-            <Card className="lg:col-span-5 space-y-3.5">
-              <div className="pb-3 border-b border-slate-100">
-                <h2 className="text-[16px] font-semibold text-[#111827]">Masuk Cepat Demo</h2>
-                <p className="text-[12px] text-[#6B7280] mt-0.5">
-                  Pilih akun uji coba langsung tanpa registrasi.
-                </p>
-              </div>
-              <div className="space-y-2">
-                {featuredDemos.map((acc) => (
-                  <button
-                    key={acc.id}
-                    type="button"
-                    disabled={isSubmitting}
-                    onClick={() => handleDemoSignIn(acc.id)}
-                    className="w-full flex items-center justify-between p-2.5 rounded-[12px] border border-slate-200/80 bg-[#F7F8FC]/60 hover:bg-[#6D5DFB]/[0.05] hover:border-[#6D5DFB]/40 evora-transition text-left cursor-pointer"
-                  >
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <UserAvatar name={acc.name} size="xs" />
-                      <div className="min-w-0">
-                        <p className="text-[12px] font-semibold text-[#111827] truncate">{acc.name}</p>
-                        <p className="text-[11px] text-[#6B7280] truncate">{acc.roleLabel}</p>
+            {featuredDemos.length > 0 && (
+              <Card className="lg:col-span-5 space-y-3.5">
+                <div className="pb-3 border-b border-slate-100">
+                  <h2 className="text-[16px] font-semibold text-[#111827]">Masuk Cepat Demo</h2>
+                  <p className="text-[12px] text-[#6B7280] mt-0.5">
+                    Pilih akun uji coba langsung tanpa registrasi.
+                  </p>
+                </div>
+                <div className="space-y-2">
+                  {featuredDemos.map((acc) => (
+                    <button
+                      key={acc.id}
+                      type="button"
+                      disabled={isSubmitting}
+                      onClick={() => handleDemoSignIn(acc.id)}
+                      className="w-full flex items-center justify-between p-2.5 rounded-[12px] border border-slate-200/80 bg-[#F7F8FC]/60 hover:bg-[#6D5DFB]/[0.05] hover:border-[#6D5DFB]/40 evora-transition text-left cursor-pointer"
+                    >
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <UserAvatar name={acc.name} size="xs" />
+                        <div className="min-w-0">
+                          <p className="text-[12px] font-semibold text-[#111827] truncate">{acc.name}</p>
+                          <p className="text-[11px] text-[#6B7280] truncate">{acc.roleLabel}</p>
+                        </div>
                       </div>
-                    </div>
-                    <ArrowRight className="w-3.5 h-3.5 text-[#6B7280] shrink-0" />
-                  </button>
-                ))}
-              </div>
-            </Card>
+                      <ArrowRight className="w-3.5 h-3.5 text-[#6B7280] shrink-0" />
+                    </button>
+                  ))}
+                </div>
+              </Card>
+            )}
           </div>
         )}
 

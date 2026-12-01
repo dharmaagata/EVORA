@@ -323,42 +323,14 @@ export async function ensureSeeded(): Promise<void> {
   seedPromise = (async () => {
     const sb = getSupabase();
 
-    const { data: existingAccounts, error: accCheckErr } = await sb
-      .from('evora_accounts')
-      .select('id')
-      .limit(1);
-
+    const { error: accCheckErr } = await sb.from('evora_accounts').select('id').limit(1);
     if (accCheckErr) {
       throw new Error(`Supabase evora_accounts error: ${accCheckErr.message}`);
     }
 
-    if (!existingAccounts || existingAccounts.length === 0) {
-      const accountRows = initialAuthAccounts.map(accountToRow);
-      const { error: seedAccErr } = await sb
-        .from('evora_accounts')
-        .upsert(accountRows, { onConflict: 'id', ignoreDuplicates: true });
-      if (seedAccErr) {
-        throw new Error(`Gagal seed evora_accounts: ${seedAccErr.message}`);
-      }
-    }
-
-    const { data: existingRooms, error: roomCheckErr } = await sb
-      .from('evora_rooms')
-      .select('id')
-      .limit(1);
-
+    const { error: roomCheckErr } = await sb.from('evora_rooms').select('id').limit(1);
     if (roomCheckErr) {
       throw new Error(`Supabase evora_rooms error: ${roomCheckErr.message}`);
-    }
-
-    if (!existingRooms || existingRooms.length === 0) {
-      const roomRows = initialRooms.map((r) => roomToRow(deepClone(r)));
-      const { error: seedRoomErr } = await sb
-        .from('evora_rooms')
-        .upsert(roomRows, { onConflict: 'id', ignoreDuplicates: true });
-      if (seedRoomErr) {
-        throw new Error(`Gagal seed evora_rooms: ${seedRoomErr.message}`);
-      }
     }
 
     seededDone = true;
