@@ -1,0 +1,1028 @@
+# MASTER PROMPT — EVORA EVENT MANAGEMENT PLATFORM
+
+## 1. YOUR ROLE AND MISSION
+
+Act as a senior full-stack engineer, product designer, UX researcher, and SaaS product architect.
+
+Build a complete, polished, interactive web application called **Evora**, an event management and coordination platform designed for university committees, student organizations, campus events, communities, and small-to-medium event organizers.
+
+Evora's tagline is:
+
+**"One event. One workspace. Less chaos."**
+
+The purpose of Evora is to help event committees plan, coordinate, execute, and evaluate events in one unified workspace.
+
+Build the actual working application, not just a landing page, static dashboard, or visual prototype. Implement functional navigation, forms, state management, data persistence, calculations, role-based views, and interactions.
+
+Prioritize usability, reliability, clear information hierarchy, and a presentation-ready interface suitable for a university exhibition.
+
+All user-facing interface text must be in **Bahasa Indonesia**. Use natural Indonesian labels, realistic Indonesian names, Indonesian Rupiah (IDR), and the Asia/Jakarta timezone.
+
+---
+
+## 2. PRODUCT VISION AND PROBLEM
+
+Event committees commonly experience these problems:
+
+1. Tasks are scattered across chat groups and spreadsheets.
+2. Task ownership and PIC responsibilities are unclear.
+3. Rundown changes are not communicated to every affected division.
+4. Budget planning and actual expenses are difficult to track.
+5. Shift schedules and handovers are poorly coordinated.
+6. Equipment, venue readiness, and operational checklists are forgotten.
+7. Problems during the event are reported through unstructured chat messages.
+8. Committee leaders struggle to see the actual readiness of an event.
+
+Evora should solve these problems through one centralized platform.
+
+### Core product principles
+
+- One source of truth for event information.
+- Every task should have a clear owner or explicitly remain unassigned.
+- Every important schedule change should be traceable.
+- Every issue should have a status and a responsible person when assigned.
+- Members should see information relevant to their roles.
+- Coordinators should have a clear overview of the whole event.
+- AI must assist users without inventing facts, assignments, deadlines, or dependencies.
+- The interface must remain simple enough to use while committee members are busy on event day.
+
+---
+
+## 3. TECHNOLOGY AND IMPLEMENTATION
+
+Use the capabilities supported by the current Google AI Studio Build environment.
+
+Preferred implementation:
+- React.
+- TypeScript.
+- Modular, reusable components.
+- Responsive layouts.
+- A consistent design system.
+- Real state management and form validation.
+- Persistent data storage.
+- Firebase Authentication and Cloud Firestore when available and configured, especially for multi-user collaboration.
+- If backend configuration is unavailable, use a well-structured localStorage-based prototype fallback.
+
+Do not pretend that localStorage provides real-time multi-user synchronization. Clearly separate demo mode from any connected backend functionality.
+
+Requirements:
+- The application must start and run without errors.
+- Implement functional navigation and CRUD operations.
+- Save changes and preserve data across page refreshes.
+- Provide useful loading, empty, success, and error states.
+- Validate user inputs.
+- Avoid placeholder buttons and dead-end interactions.
+- Avoid fake AI responses presented as real AI results.
+- Do not expose secret keys or credentials in client-side code.
+- Do not introduce unnecessary dependencies.
+- Make the application accessible and keyboard-friendly.
+
+If a feature requires credentials, backend services, or external configuration, provide a clear setup path and graceful fallback instead of breaking the app.
+
+---
+
+## 4. BRAND IDENTITY AND VISUAL DESIGN
+
+Create a premium, modern SaaS dashboard that feels professional, calm, organized, and operationally useful.
+
+### Color palette
+- Deep navy: primary brand color and sidebar.
+- Mint green: positive states, progress, completion, and primary highlights.
+- Warm off-white: main application background.
+- Coral: important alerts and urgent issues.
+- Neutral gray: secondary information, borders, and inactive states.
+
+Use colors consistently and maintain sufficient contrast.
+
+### Design characteristics
+- Desktop-first but fully responsive.
+- Clean typography and clear visual hierarchy.
+- Consistent spacing and alignment.
+- Rounded cards and subtle borders.
+- Restrained shadows.
+- Clear status badges.
+- Compact but readable tables.
+- Helpful icons.
+- Thoughtful empty states.
+- Minimal visual clutter.
+- No excessive gradients, decorative animations, or oversized cards.
+- Do not make every element a card.
+
+The app should look like a credible, production-quality event operations platform, not a generic admin template.
+
+### Main navigation
+
+Create a persistent sidebar with:
+
+1. Dashboard
+2. Tasks
+3. Rundown
+4. Divisions
+5. Budget
+6. Impact Alerts
+7. Day Mode
+8. Reports
+9. Settings
+
+Show the active event name and current user's profile. Make the sidebar collapsible on smaller screens.
+
+Provide a clear **"Masuk Day Mode"** action when the event is approaching or underway.
+
+---
+
+## 5. USER ROLES AND PERMISSIONS
+
+Design the application around these roles:
+
+### A. Admin / Ketua Pelaksana
+- Manage event settings.
+- Manage members, divisions, and roles.
+- Create, edit, and assign tasks.
+- Edit the master rundown.
+- Manage budget settings and expenses.
+- Configure task dependencies.
+- Activate and end Day Mode.
+- View all divisions, shifts, and incidents.
+- Publish announcements.
+- Access reports and activity history.
+
+### B. Koordinator Divisi
+- View their division's tasks.
+- Assign tasks within their permitted scope.
+- Monitor member progress.
+- Manage division checklists.
+- Coordinate shift handovers.
+- Report and resolve relevant incidents.
+- View relevant schedule changes.
+
+### C. Anggota Panitia
+- View their personal assignments.
+- Update permitted task statuses.
+- View relevant rundown entries.
+- View their own shift schedules and handovers.
+- Complete checklists.
+- Send announcements or operational reports only if authorized.
+- Report issues and request help.
+- View relevant notifications.
+
+Enforce permissions in the application logic and, when using a backend, through backend security rules. Hiding a button is not sufficient security.
+
+For the prototype, include a simple demo-role switcher that allows the presenter to preview Admin, Koordinator, and Anggota views. Label it clearly as a demonstration feature.
+
+---
+
+## 6. EVENT DASHBOARD
+
+Build a useful overview for a fictional event called:
+
+**Campus Creative Festival**
+
+Seed the application with realistic Indonesian sample data.
+
+Include:
+- Event name, date, venue, and countdown.
+- Event status: Persiapan, Berlangsung, or Selesai.
+- Overall task completion.
+- Total tasks and overdue tasks.
+- Upcoming deadlines.
+- Division readiness.
+- Planned budget, actual spending, and remaining balance.
+- Upcoming rundown entries.
+- Recent activity.
+- Unresolved Impact Alerts.
+- Open incidents, when Day Mode is active.
+- Shift status and upcoming shift changes.
+- A transparent Event Health Score.
+
+### Event Health Score
+
+Create a score using clearly defined, visible indicators such as:
+- Task completion.
+- Overdue task ratio.
+- Division readiness.
+- Rundown readiness.
+- Unresolved critical issues.
+
+Show the formula or scoring explanation and the individual contributing indicators.
+
+Do not invent a mysterious AI-generated score. Use deterministic calculations based on actual stored data. Missing data should be marked as unknown or excluded transparently rather than treated as a successful result.
+
+Make dashboard statistics update when the underlying records change.
+
+---
+
+## 7. TASK AND PIC MANAGEMENT
+
+Build a fully functional task management module.
+
+Each task should support:
+- Task title.
+- Description.
+- Division.
+- Responsible PIC.
+- Optional supporting members.
+- Priority: Rendah, Sedang, Tinggi, Mendesak.
+- Start date and deadline.
+- Status: Belum Mulai, Dikerjakan, Menunggu, Selesai.
+- Related rundown item, if applicable.
+- Dependencies on other tasks, if applicable.
+- Checklist items.
+- Notes and comments.
+- Creation and modification history.
+
+Features:
+- Create tasks.
+- Edit tasks.
+- Delete tasks with confirmation.
+- Assign and reassign PICs.
+- Update task status.
+- Search and filter.
+- Filter by division, PIC, priority, deadline, and status.
+- Sort tasks.
+- View tasks as a table and a simple Kanban board.
+- Highlight overdue tasks.
+- Show task dependencies.
+- Display empty states when no results match.
+
+Validate dates and required fields. If a task has no assigned PIC, clearly label it as **"Belum ditugaskan"**.
+
+---
+
+## 8. MASTER RUNDOWN
+
+Create an editable master rundown for the event.
+
+Each rundown item should contain:
+- Start time.
+- End time.
+- Activity name.
+- Description.
+- Location.
+- Responsible PIC.
+- Supporting division.
+- Equipment and technical requirements.
+- Preparation checklist.
+- Linked tasks.
+- Status.
+- Change history.
+
+Required interactions:
+- Add a rundown item.
+- Edit time and other fields.
+- Reorder items.
+- Delete with confirmation.
+- View the schedule chronologically.
+- Detect overlapping or invalid time ranges.
+- Warn when a schedule change may affect linked tasks.
+- Keep an audit trail of schedule changes.
+
+Provide both a table view and a timeline view.
+
+When a time changes, recalculate the displayed timeline and update the affected schedule views immediately.
+
+A change must not silently overwrite historical information. Record the previous value, new value, timestamp, and user who made the change when that information is available.
+
+---
+
+## 9. SIGNATURE FEATURE: IMPACT ALERTS
+
+Impact Alert is one of Evora's main differentiators.
+
+Its purpose is to identify tasks and preparations that may need review when a rundown item changes.
+
+### Example scenario
+
+The Workshop session changes from 13.00 to 14.00.
+
+The session is explicitly linked to:
+- MC script preparation.
+- Speaker briefing.
+- Equipment setup.
+- Workshop room readiness.
+- Relevant promotional or information materials.
+
+Evora should identify these linked records and show which ones need review.
+
+### Required behavior
+
+1. Allow authorized users to link tasks to rundown items.
+2. When a rundown item changes, find explicitly linked tasks and configured dependencies.
+3. Generate an Impact Alert for relevant records.
+4. Explain why each record was flagged.
+5. Show the old and new schedule values.
+6. Allow a coordinator to acknowledge an alert.
+7. Allow a coordinator to create a follow-up task or update an existing task.
+8. Track alert status: Baru, Ditinjau, Ditindaklanjuti, Selesai.
+9. Preserve alert history.
+10. Allow alerts to be filtered by division, severity, and status.
+
+**Critical rule:** Never invent dependencies. Do not assume that every task is affected by every schedule change. Use explicit relationships configured by the user.
+
+If a relationship has not been configured, show a suggestion only when there is a clear, explainable basis, and require confirmation before creating a dependency.
+
+Keep this feature deterministic and demonstrable without requiring AI.
+
+---
+
+## 10. DIVISIONS AND TEAM MANAGEMENT
+
+Create a division management module.
+
+Seed example divisions:
+- Acara.
+- Perlengkapan.
+- Publikasi dan Dokumentasi.
+- Konsumsi.
+- Registrasi.
+- Humas.
+- Keamanan.
+- Sponsorship.
+
+Each division should have:
+- Division name.
+- Coordinator.
+- Members.
+- Assigned tasks.
+- Completion rate.
+- Overdue tasks.
+- Readiness checklist.
+- Related announcements.
+- Upcoming shifts, when relevant.
+
+Allow authorized users to create divisions, edit division details, assign members, and review progress.
+
+Provide a clear division overview without overwhelming users with unnecessary charts.
+
+---
+
+## 11. BUDGET TRACKER
+
+Build a practical event budget module.
+
+Support:
+- Budget categories.
+- Planned budget.
+- Actual expenses.
+- Expense description.
+- Amount in Indonesian Rupiah.
+- Transaction date.
+- Responsible division.
+- Person who recorded the expense.
+- Payment status.
+- Optional receipt attachment if supported.
+- Notes.
+
+Calculate:
+- Total planned budget.
+- Total actual expenses.
+- Remaining balance.
+- Spending percentage.
+- Budget variance.
+
+Allow authorized users to create, edit, and delete expense records.
+
+Show category-level comparisons between planned and actual spending.
+
+Validate amounts and prevent invalid calculations. Clearly distinguish a recorded expense from a planned expense.
+
+Do not claim that payments have been verified unless a real verification workflow exists.
+
+---
+
+## 12. AI MEETING-TO-TASK ASSISTANT
+
+Build a Meeting-to-Task workflow to help turn meeting notes into structured follow-up items.
+
+The user should be able to paste meeting notes into a text area and request an analysis.
+
+The assistant should extract:
+- Decisions.
+- Proposed tasks.
+- Explicitly mentioned responsible persons.
+- Explicitly mentioned deadlines.
+- Related divisions, if clearly identifiable.
+- Questions that remain unresolved.
+
+Present the results as editable draft records before saving.
+
+### Strict AI rules
+- Never invent an owner.
+- Never invent a deadline.
+- Never claim that an ambiguous decision is confirmed.
+- Do not fabricate decisions absent from the notes.
+- Clearly mark missing information as "Belum ditentukan".
+- Distinguish explicit facts from inferred suggestions.
+- Ask for clarification where necessary.
+- Require user confirmation before creating tasks.
+
+If AI connectivity is unavailable, provide a graceful fallback and clear explanation. Do not pretend a deterministic mock response is a real AI-generated result.
+
+---
+
+# 13. DAY MODE — EVENT-DAY OPERATIONS CENTER
+
+This is a major feature and must be implemented as a dedicated operational interface, not just another dashboard page.
+
+Day Mode is designed for committee members working during the actual event.
+
+It should minimize distractions and prioritize:
+- What is happening now?
+- What should I do next?
+- What needs attention?
+
+### Activation and lifecycle
+
+Create an **"Masuk Day Mode"** button.
+
+Authorized users can:
+- Activate Day Mode.
+- Set the event's operational start and end.
+- Configure relevant settings.
+- End Day Mode after the event.
+
+When activated:
+- Switch to a simplified operational interface.
+- Emphasize the live rundown, personal assignments, shifts, checklists, and incidents.
+- Keep essential navigation accessible.
+- Display the event's current status and time.
+- Clearly indicate whether displayed information is current, cached, or awaiting synchronization.
+
+Ending Day Mode must not delete tasks, incidents, shift records, or rundown history.
+
+### 13A. LIVE RUNDOWN
+
+Display the operational schedule in chronological order.
+
+Each entry should show:
+- Start and end time.
+- Activity.
+- Venue or location.
+- PIC.
+- Responsible division.
+- Technical requirements.
+- Current status.
+
+Use statuses such as:
+- Berikutnya.
+- Sedang Berlangsung.
+- Selesai.
+- Terlambat.
+- Ditunda.
+
+Provide a clear visual indicator for the current activity.
+
+Allow authorized users to update the status and schedule. Keep a history of changes.
+
+If a schedule changes, notify relevant users according to their assignments and configured dependencies.
+
+Do not silently change other activities or task deadlines.
+
+### 13B. MEMBER VIEW — MY DUTY
+
+Every committee member should have a personal view called **"Tugas Saya"**.
+
+Show:
+- Tasks assigned to the current member.
+- Next task.
+- Current task.
+- Deadline and time range.
+- Location or post.
+- Responsible coordinator.
+- Supporting members.
+- Required equipment.
+- Checklist.
+- Relevant announcements.
+- Related rundown item.
+- Shift details, when applicable.
+
+Provide quick actions:
+- Mulai Tugas.
+- Tandai Selesai.
+- Laporkan Kendala.
+- Butuh Bantuan.
+- Lihat Detail.
+- Serah Terima Shift, when applicable.
+
+Allow status updates only according to the user's permissions.
+
+Avoid showing unrelated information that distracts members from their responsibilities.
+
+### 13C. SHIFT SCHEDULING
+
+Build a shift management module for roles that require shifts.
+
+Each shift should support:
+- Shift name or number.
+- Division.
+- Assigned members.
+- Start and end time.
+- Assigned location or post.
+- Shift coordinator.
+- Responsibilities.
+- Status.
+- Replacement or next shift.
+- Handover notes.
+
+Display a clear shift roster and timeline.
+
+Detect overlapping shifts for the same member and show a warning.
+
+Allow authorized coordinators to assign and reassign shifts.
+
+Show the current shift and the next shift when applicable.
+
+Do not assume every event or division needs shifts. Make shift scheduling optional.
+
+### 13D. SHIFT HANDOVER
+
+Implement a structured handover workflow.
+
+The outgoing member or coordinator can record:
+- Current situation.
+- Tasks completed.
+- Tasks still in progress.
+- Unresolved issues.
+- Equipment or materials that need attention.
+- Important notes for the next shift.
+
+The incoming member can review the handover and acknowledge receipt.
+
+Show whether the handover is:
+- Belum Dibuat.
+- Menunggu Penerimaan.
+- Diterima.
+- Perlu Tindak Lanjut.
+
+Keep the handover history accessible to authorized coordinators.
+
+### 13E. INCIDENT REPORTING AND QUICK HELP
+
+Create an operational incident reporting module.
+
+Example incidents:
+- Projector not working.
+- Speaker has not arrived.
+- Catering is delayed.
+- Registration queue is too long.
+- Equipment is missing.
+- A participant needs assistance.
+- A venue or safety concern requires attention.
+
+Each incident should support:
+- Title and description.
+- Category.
+- Severity.
+- Location.
+- Reporter.
+- Assigned responder.
+- Timestamp.
+- Related rundown item or task.
+- Status.
+- Resolution notes.
+- Update history.
+
+Suggested categories:
+- Teknis.
+- Perlengkapan.
+- Acara.
+- Registrasi.
+- Konsumsi.
+- Peserta.
+- Keamanan.
+- Lainnya.
+
+Suggested severity:
+- Rendah.
+- Sedang.
+- Tinggi.
+- Kritis.
+
+Suggested status:
+- Baru.
+- Ditugaskan.
+- Sedang Ditangani.
+- Menunggu.
+- Selesai.
+
+Create a prominent **"Butuh Bantuan"** action for members.
+
+Allow users to assign incidents to the appropriate coordinator when authorized.
+
+Highlight critical unresolved incidents in Coordinator View. Do not label an issue as resolved until its status is actually updated.
+
+For real deployments, apply suitable access controls to sensitive safety or participant-related reports.
+
+### 13F. ANNOUNCEMENTS AND BROADCASTS
+
+Create an announcement center for event-day communication.
+
+Authorized coordinators can publish:
+- General announcements.
+- Division-specific announcements.
+- Schedule change notices.
+- Urgent operational instructions.
+- Shift-related notices.
+
+Each announcement should have:
+- Title.
+- Message.
+- Target audience.
+- Author.
+- Timestamp.
+- Priority.
+- Read or acknowledgment status, when supported.
+
+Members should be able to view relevant announcements without searching through a long chat history.
+
+Use clear visual emphasis for urgent announcements.
+
+When supported by the backend, track read receipts and send notifications to relevant users. Otherwise, clearly distinguish in-app announcements from actual push notifications.
+
+### 13G. EQUIPMENT AND VENUE READINESS CHECKLISTS
+
+Create reusable checklists for event preparation and individual rundown activities.
+
+Example items:
+- Sound system tested.
+- Microphone working.
+- Projector tested.
+- Laptop prepared.
+- Presentation file available.
+- Registration desk ready.
+- Attendance list available.
+- Name tags prepared.
+- Water and refreshments prepared.
+- Venue clean and arranged.
+- Signage installed.
+- Emergency contacts available.
+
+Each checklist item should support:
+- Item name.
+- Responsible PIC.
+- Division.
+- Related location or activity.
+- Status.
+- Optional notes.
+- Completion timestamp.
+- Person who completed it.
+
+Allow users to create custom checklist items.
+
+Show incomplete critical checklist items before the related activity begins.
+
+Do not assume all items apply to every event. Let the event administrator customize the checklist.
+
+### 13H. TEAM FINDER AND CONTACTS
+
+Provide a searchable directory for authorized event members.
+
+Display:
+- Name.
+- Role.
+- Division.
+- Coordinator.
+- Current or next shift, if applicable.
+- Relevant task or post.
+- Available contact method, when configured and permitted.
+
+Provide quick ways to identify the right person for a problem.
+
+Do not expose personal phone numbers or sensitive information without permission.
+
+### 13I. ACTIVITY LOG AND OPERATIONAL HISTORY
+
+Maintain an activity log for significant operations:
+- Rundown changes.
+- Task assignment changes.
+- Task completion.
+- Incident creation and resolution.
+- Shift reassignment.
+- Handover acknowledgment.
+- Checklist completion.
+- Important announcements.
+
+Where available, record the actor, timestamp, previous value, new value, and related record.
+
+Make it possible for authorized coordinators to understand what happened and when.
+
+### 13J. CONNECTIVITY AND SYNC STATUS
+
+Event venues may have unstable internet connectivity.
+
+When feasible:
+- Cache the most recently loaded rundown and assignments.
+- Clearly indicate when the user is offline.
+- Show unsynchronized changes.
+- Retry synchronization when connectivity returns.
+- Avoid silent data loss.
+- Detect conflicting updates and require reconciliation when necessary.
+
+Never claim that a change has synchronized successfully until the backend confirms it.
+
+If offline writes are not supported, provide read-only access to cached information and clearly explain which actions require a connection.
+
+---
+
+## 14. DAY MODE — TWO DISTINCT INTERFACES
+
+### Member View
+
+Create a simple, mobile-friendly interface that prioritizes:
+1. Current assignment.
+2. Next assignment.
+3. Personal shift.
+4. Checklist.
+5. Relevant announcements.
+6. Quick issue reporting.
+7. Handover actions.
+
+Use large, easy-to-tap controls and concise labels. A committee member should be able to understand what to do next within seconds.
+
+### Coordinator View
+
+Create an operational command center that prioritizes:
+1. Live rundown.
+2. Overall task progress.
+3. Division readiness.
+4. Open incidents and critical issues.
+5. Current and upcoming shifts.
+6. Overdue tasks.
+7. Incomplete critical checklists.
+8. Recent schedule changes.
+9. Unacknowledged important announcements.
+10. Pending shift handovers.
+
+Provide filters by division, location, severity, and status.
+
+Make the most urgent operational problems visually prominent, but avoid excessive alerts.
+
+Both views must use the same underlying event data, subject to permissions.
+
+---
+
+## 15. NOTIFICATIONS AND ACTIVITY CENTER
+
+Create an in-app notification center.
+
+Possible notification triggers:
+- A task is assigned or reassigned.
+- A deadline changes.
+- A relevant rundown item changes.
+- An Impact Alert is created.
+- An important announcement is published.
+- A shift is assigned or modified.
+- A handover requires acknowledgment.
+- An incident is assigned.
+- A critical checklist item remains incomplete.
+
+Allow users to mark notifications as read.
+
+Where possible, provide navigation from a notification directly to the relevant task, schedule item, incident, or handover.
+
+Avoid generating duplicate or irrelevant notifications.
+
+If external push notifications are not configured, label notifications as in-app only.
+
+---
+
+## 16. REPORTS AND POST-EVENT EVALUATION
+
+Create a reporting module that summarizes:
+- Total tasks.
+- Completed tasks.
+- Overdue tasks.
+- Task completion by division.
+- Rundown completion.
+- Impact Alerts and their resolution.
+- Budget plan versus actual spending.
+- Incident counts and statuses.
+- Shift handover completion.
+- Checklist completion.
+- Major operational changes.
+- Lessons learned.
+
+Allow users to add post-event notes and evaluation points.
+
+Where feasible, support CSV export and a print-friendly summary.
+
+Only include data that actually exists in the application. Clearly identify missing information rather than inventing results.
+
+Preserve the event's history after Day Mode ends.
+
+---
+
+## 17. SETTINGS AND EVENT CONFIGURATION
+
+Create settings for:
+- Event name.
+- Event date and venue.
+- Start and end times.
+- Timezone.
+- Event logo, if supported.
+- Divisions and members.
+- Roles and permissions.
+- Rundown settings.
+- Shift configuration.
+- Checklist templates.
+- Notification preferences.
+- Budget settings.
+- Day Mode activation and closing.
+- Demo data reset.
+
+Provide confirmation before destructive actions.
+
+Allow the administrator to configure whether the event uses shifts, budgets, checklists, and other optional modules.
+
+---
+
+## 18. SAMPLE DATA FOR A THREE-MINUTE DEMONSTRATION
+
+Seed the app with realistic, interconnected sample data for Campus Creative Festival.
+
+Create:
+- At least 5 divisions.
+- At least 12 fictional committee members.
+- At least 35 tasks.
+- At least 8 rundown items.
+- At least 6 shifts across applicable divisions.
+- At least 10 checklist items.
+- A realistic planned budget and several recorded expenses.
+- Multiple explicit task-to-rundown dependencies.
+- Several notifications and activity log entries.
+- At least 2 example incidents.
+- At least 1 handover record.
+
+Use fictional Indonesian names and realistic event information.
+
+Ensure sample data is internally consistent. Task PICs, divisions, shifts, and rundown relationships must refer to valid records.
+
+Label any demonstration-only data or simulation clearly.
+
+### Three-minute demonstration scenario
+
+The app must support this complete scenario without requiring a page refresh:
+
+**Step 1 — Dashboard**
+Show the overall event status, task progress, overdue tasks, division readiness, and upcoming schedule.
+
+**Step 2 — Change the rundown**
+Open the Workshop session and change its start time from 13.00 to 14.00.
+
+**Step 3 — Trigger Impact Alert**
+Show the explicitly linked tasks that need review. Explain why each was flagged.
+
+**Step 4 — Create follow-up**
+Choose one affected task, assign it to the appropriate PIC, and save the update.
+
+**Step 5 — Enter Day Mode**
+Open Day Mode and show the live rundown, personal assignment view, shift roster, and checklist.
+
+**Step 6 — Report an issue**
+Create an example incident, assign it to a coordinator, and update its status.
+
+**Step 7 — Complete an action**
+Mark a checklist item or task as completed and show the corresponding progress update.
+
+**Step 8 — Review the result**
+Show the updated operational overview and activity history.
+
+The demonstration should be smooth, fast, visually clear, and repeatable.
+
+---
+
+## 19. INTERACTION AND DATA INTEGRITY RULES
+
+Every visible interactive element must perform its advertised action.
+
+Specifically:
+- Buttons must not be decorative.
+- Forms must validate inputs.
+- Filters must actually filter records.
+- Search must return matching results.
+- Tables must show current stored data.
+- Calculated metrics must update when records change.
+- Modals must open and close correctly.
+- Destructive actions must require confirmation.
+- Status changes must persist.
+- Navigation must lead to implemented pages.
+- Role changes must update the visible permitted interface.
+- Impact Alerts must be based on configured relationships.
+- Shift conflicts must be detected where applicable.
+- Rundown changes must update the timeline.
+- Notifications must lead to relevant records.
+- Reports must use real application data.
+- Empty states must provide a useful next action.
+
+Use a consistent data model with stable record identifiers and explicit relationships between events, members, divisions, tasks, rundown items, dependencies, shifts, incidents, checklists, and notifications.
+
+Do not use hardcoded dashboard numbers when they can be calculated from stored data.
+
+Use sample data for initial demonstration, but allow users to create, update, and delete records.
+
+---
+
+## 20. PERFORMANCE, ACCESSIBILITY, AND RESPONSIVENESS
+
+Ensure:
+- Responsive behavior on desktop, tablet, and mobile.
+- Mobile-friendly Day Mode.
+- Keyboard-accessible controls.
+- Visible focus indicators.
+- Accessible form labels.
+- Appropriate contrast.
+- Useful confirmation and error messages.
+- Consistent Indonesian date and time formatting.
+- Indonesian Rupiah formatting.
+- Asia/Jakarta timezone handling.
+- Clear loading and empty states.
+- No unnecessary full-page reloads.
+- No console errors.
+- No broken navigation.
+- No misleading connectivity or synchronization indicators.
+
+Keep the application modular and maintainable.
+
+---
+
+## 21. BUILD ORDER
+
+Implement the application in this order:
+
+### Phase 1 — Core MVP
+- Shared application layout.
+- Dashboard.
+- Task management.
+- PIC and division assignment.
+- Master rundown.
+- Persistent data storage.
+- Basic role-based views.
+
+### Phase 2 — Evora differentiators
+- Impact Alerts.
+- Explicit task dependencies.
+- Transparent Event Health Score.
+- Activity history.
+- Notifications.
+
+### Phase 3 — Event Day Operations
+- Day Mode activation.
+- Member View.
+- Coordinator View.
+- Live rundown.
+- My Duty.
+- Shift scheduling.
+- Shift handover.
+- Incident reporting.
+- Operational checklists.
+- Announcements.
+- Team Finder.
+
+### Phase 4 — Supporting modules
+- Budget Tracker.
+- AI Meeting-to-Task.
+- Reports.
+- Post-event evaluation.
+- Connectivity handling where supported.
+
+Do not stop after producing the first dashboard. Continue implementing the required modules and make sure the navigation, data model, and workflows are connected.
+
+If implementation time or environment limitations prevent completing every feature at once, prioritize a fully working end-to-end core and Day Mode rather than many incomplete screens.
+
+---
+
+## 22. FINAL ACCEPTANCE CHECKLIST
+
+Before considering the application complete, verify the following:
+
+1. The app launches without errors.
+2. The interface is in Bahasa Indonesia.
+3. Dashboard metrics reflect stored data.
+4. Tasks can be created, edited, assigned, completed, and filtered.
+5. Rundown entries can be changed and reordered.
+6. Explicit task dependencies trigger relevant Impact Alerts.
+7. Alert follow-up actions work.
+8. Budget calculations are correct.
+9. Meeting notes can be submitted for structured task extraction when AI is available.
+10. Day Mode can be activated and ended by an authorized role.
+11. Members can view their assignments.
+12. Coordinators can view operational status.
+13. Shifts and handovers work.
+14. Incidents can be reported and tracked.
+15. Checklists can be updated.
+16. Announcements are visible to their intended audience.
+17. Activity history is preserved.
+18. Data persists across refreshes.
+19. Role permissions are enforced appropriately.
+20. The three-minute demo scenario can be completed smoothly.
+21. Mobile layouts are usable.
+22. There are no dead buttons, broken routes, or misleading success messages.
+
+### FINAL INSTRUCTION
+
+Start building Evora now.
+
+First establish the application structure and shared data model, then implement the core pages and Day Mode workflows. Run the application, inspect the results, fix errors, and verify the main demonstration scenario.
+
+Make sensible product and design decisions without asking unnecessary questions. If a backend integration cannot be configured automatically, implement a clearly identified prototype fallback and explain the remaining setup requirements.
+
+Deliver a functional, visually polished, presentation-ready Evora web application — not just a plan, specification, or static mockup.

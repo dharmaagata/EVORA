@@ -1,0 +1,7 @@
+{
+  "name": "Evora — Event Operations Platform",
+  "description": "Platform koordinasi dan manajemen event terpadu untuk kepanitiaan kampus, organisasi, dan EO: master rundown, impact alerts, day mode, tugas, shift, dan anggaran.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+
